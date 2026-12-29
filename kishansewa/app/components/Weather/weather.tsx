@@ -1,15 +1,28 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import styles from "./weather.module.css";
+
+type WeatherEntry = {
+  dt: number;
+  main: {
+    temp: number;
+    feels_like: number;
+    humidity: number;
+    pressure: number;
+  };
+  weather: { main: string; description: string }[];
+  wind: { speed: number };
+  visibility: number;
+};
+
+const apiKey = process.env.NEXT_PUBLIC_OPEN_WEATHER_API_KEY;
+
 const Weather: React.FC = () => {
-  const [currentWeather, setCurrentWeather] = useState<any>(null);
-  const [forecastData, setForecastData] = useState<any>(null);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
-  const [location, setLocation] = useState<{ lat: number; lon: number } | null>(
+  const [currentWeather, setCurrentWeather] = useState<WeatherEntry | null>(null);
+  const [forecastData, setForecastData] = useState<{ list: WeatherEntry[] } | null>(
     null
   );
-  const apiKey = process.env.NEXT_PUBLIC_OPEN_WEATHER_API_KEY;
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchWeatherData = async (lat: number, lon: number) => {
@@ -43,10 +56,9 @@ const Weather: React.FC = () => {
         navigator.geolocation.getCurrentPosition(
           (position) => {
             const { latitude, longitude } = position.coords;
-            setLocation({ lat: latitude, lon: longitude });
             fetchWeatherData(latitude, longitude);
           },
-          (error) => {
+          () => {
             setError("Failed to get user location");
             setLoading(false);
           }
@@ -111,7 +123,7 @@ const Weather: React.FC = () => {
             <div className="flex flex-wrap gap-3 justify-center">
               {forecastData.list
                 .slice(0, 3)
-                .map((forecast: any, index: number) => (
+                .map((forecast, index) => (
                   <div
                     key={index}
                     className="border border-gray-300 rounded-lg p-1 my-3 w-52 text-center bg-white bg-opacity-20 backdrop-blur-md shadow-md"

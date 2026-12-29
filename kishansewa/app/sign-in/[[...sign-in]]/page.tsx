@@ -1,9 +1,7 @@
 import React from "react";
 import styles from "./page.module.css";
 import { FaWarehouse, FaCloudSun, FaSeedling } from "react-icons/fa";
-import { SignIn, UserButton } from "@clerk/nextjs";
-import { getAuth } from "@clerk/nextjs/server";
-import SignInPage from "@/app/utls/signIn";
+import { SignIn } from "@clerk/nextjs";
 
 const Page = () => {
   return (
@@ -49,8 +47,6 @@ const Page = () => {
         </footer>
       </div>
       <div>
-        {/* <SignInPage />
-         */}
         <SignIn></SignIn>
       </div>
     </div>

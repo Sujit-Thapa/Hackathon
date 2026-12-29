@@ -1,20 +1,13 @@
 import React from "react";
-import { BiCalculator, BiMap, BiStore } from "react-icons/bi";
-import { CgCodeClimate } from "react-icons/cg";
+import { BiCalculator, BiStore } from "react-icons/bi";
 import { FaTractor } from "react-icons/fa";
-import { FaPlantWilt } from "react-icons/fa6";
-import { FcContacts } from "react-icons/fc";
 import { GiCow, GiField } from "react-icons/gi";
 import { GoReport } from "react-icons/go";
 import { LiaCalendarAltSolid } from "react-icons/lia";
 import { MdContacts } from "react-icons/md";
 import { PiPlantBold } from "react-icons/pi";
-import { SiCodeclimate } from "react-icons/si";
 import {
-  TiLockClosedOutline,
-  TiTick,
   TiTickOutline,
-  TiWeatherCloudy,
   TiWeatherPartlySunny,
 } from "react-icons/ti";
 

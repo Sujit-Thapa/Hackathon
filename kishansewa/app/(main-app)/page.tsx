@@ -1,4 +1,4 @@
-import React, { use } from "react";
+import React from "react";
 import styles from "./page.module.css";
 import { FaWarehouse, FaCloudSun, FaSeedling } from "react-icons/fa";
 import Weather from "../components/Weather/weather";
